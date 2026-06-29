@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }} · Gather & Garnish{% endblock %}
+{% block content %}
+<article class="detail">
+    <div class="detail-media">
+        {% if recipe.image_path %}
+            {% if recipe.image_path.startswith('http') %}
+                <img src="{{ recipe.image_path }}" alt="{{ recipe.title }}">
+            {% else %}
+                <img src="{{ url_for('static', filename=recipe.image_path) }}" alt="{{ recipe.title }}">
+            {% endif %}
+        {% endif %}
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">{{ recipe.category }} · {{ recipe.cuisine }}</p>
+        <h1>{{ recipe.title }}</h1>
+        <p class="lede">{{ recipe.description }}</p>
+        <p class="meta">By <a href="{{ url_for('profile', username=recipe.username) }}">{{ recipe.username }}</a> · {{ recipe.prep_time + recipe.cook_time }} min · Serves {{ recipe.servings }}</p>
+        <div class="action-row">
+            {% if g.user %}
+                <form method="post" action="{{ url_for('favorite_toggle', recipe_id=recipe.id) }}">
+                    <button type="submit">{{ "Remove favorite" if recipe.is_favorite else "Save favorite" }}</button>
+                </form>
+                {% if g.user.role == "admin" or g.user.id == recipe.user_id %}
+                    <a class="button ghost" href="{{ url_for('recipe_edit', recipe_id=recipe.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('recipe_delete', recipe_id=recipe.id) }}">
+                        <button class="danger" type="submit">Delete</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</article>
+<section class="recipe-columns">
+    <div>
+        <h2>Ingredients</h2>
+        <ul class="ingredient-list">
+            {% for item in ingredients %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div>
+        <h2>Instructions</h2>
+        <ol class="steps">
+            {% for step in recipe.instructions.split('\n') if step.strip() %}
+                <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+{% endblock %}

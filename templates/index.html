@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Searchable community cookbook</p>
+        <h1>Cozy recipes to cook, save, and plan with friends.</h1>
+        <form class="search-panel" action="{{ url_for('recipes') }}">
+            <input name="q" placeholder="Search pasta, soup, breakfast..." aria-label="Search recipes">
+            <input name="pantry" placeholder="Ingredients you have: tomato, rice..." aria-label="Ingredients you have">
+            <button type="submit">Find recipes</button>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Browse by mood</p>
+            <h2>Recipe collections</h2>
+        </div>
+        {% if g.user %}
+            <a class="button" href="{{ url_for('recipe_new') }}">Add recipe</a>
+        {% endif %}
+    </div>
+    <div class="category-row">
+        {% for category in categories %}
+            <a class="category-pill" href="{{ url_for('recipes', q=category.category) }}">{{ category.category }} <span>{{ category.count }}</span></a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Fresh from the kitchen</p>
+            <h2>Latest recipes</h2>
+        </div>
+        <a href="{{ url_for('recipes') }}">View all</a>
+    </div>
+    {% include "recipe_cards.html" %}
+</section>
+{% endblock %}

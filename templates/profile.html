@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} · Gather & Garnish{% endblock %}
+{% block content %}
+<section class="profile-hero">
+    {% if profile_user.profile_image %}
+        <img class="avatar large" src="{{ url_for('static', filename=profile_user.profile_image) }}" alt="{{ profile_user.username }}">
+    {% else %}
+        <div class="avatar large">{{ profile_user.username[0]|upper }}</div>
+    {% endif %}
+    <div>
+        <p class="eyebrow">Cook profile</p>
+        <h1>{{ profile_user.username }}</h1>
+        <p>{{ profile_user.bio or "This cook has not added a bio yet." }}</p>
+        {% if g.user and g.user.id == profile_user.id %}
+            <a class="button" href="{{ url_for('profile_settings') }}">Edit profile</a>
+        {% endif %}
+    </div>
+</section>
+<section class="section">
+    <div class="section-heading">
+        <h2>Recipes by {{ profile_user.username }}</h2>
+    </div>
+    {% include "recipe_cards.html" %}
+</section>
+{% endblock %}

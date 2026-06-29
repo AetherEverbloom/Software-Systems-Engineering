@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if recipe else "New" }} Recipe · Gather & Garnish{% endblock %}
+{% block content %}
+<section class="form-page">
+    <h1>{{ "Edit recipe" if recipe else "Add a recipe" }}</h1>
+    <form class="stacked-form" method="post" enctype="multipart/form-data">
+        <label>Title <input name="title" value="{{ recipe.title if recipe else '' }}" required></label>
+        <label>Description <textarea name="description" required>{{ recipe.description if recipe else '' }}</textarea></label>
+        <label>Ingredients <textarea name="ingredients" rows="6" required>{{ recipe.ingredients if recipe else '' }}</textarea></label>
+        <label>Instructions <textarea name="instructions" rows="8" required>{{ recipe.instructions if recipe else '' }}</textarea></label>
+        <div class="form-grid">
+            <label>Prep minutes <input type="number" name="prep_time" min="0" value="{{ recipe.prep_time if recipe else 10 }}"></label>
+            <label>Cook minutes <input type="number" name="cook_time" min="0" value="{{ recipe.cook_time if recipe else 20 }}"></label>
+            <label>Servings <input type="number" name="servings" min="1" value="{{ recipe.servings if recipe else 4 }}"></label>
+            <label>Category <input name="category" value="{{ recipe.category if recipe else 'Dinner' }}"></label>
+            <label>Cuisine <input name="cuisine" value="{{ recipe.cuisine if recipe else 'Home Cooking' }}"></label>
+            <label>Recipe image <input type="file" name="image" accept="image/*"></label>
+        </div>
+        <button type="submit">Save recipe</button>
+    </form>
+</section>
+{% endblock %}

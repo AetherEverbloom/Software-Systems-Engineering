@@ -1,0 +1,32 @@
+<div class="recipe-grid">
+    {% for recipe in recipes %}
+        <article class="recipe-card">
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}">
+                {% if recipe.image_path %}
+                    {% if recipe.image_path.startswith('http') %}
+                        <img src="{{ recipe.image_path }}" alt="{{ recipe.title }}">
+                    {% else %}
+                        <img src="{{ url_for('static', filename=recipe.image_path) }}" alt="{{ recipe.title }}">
+                    {% endif %}
+                {% else %}
+                    <div class="image-placeholder">Recipe</div>
+                {% endif %}
+            </a>
+            <div class="card-body">
+                <p class="meta">{{ recipe.category }} · {{ recipe.cuisine }}</p>
+                <h3><a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}">{{ recipe.title }}</a></h3>
+                <p>{{ recipe.description }}</p>
+                <div class="card-actions">
+                    <span>{{ recipe.prep_time + recipe.cook_time }} min</span>
+                    {% if g.user %}
+                        <form method="post" action="{{ url_for('favorite_toggle', recipe_id=recipe.id) }}">
+                            <button class="link-button" type="submit">{{ "Saved" if recipe.is_favorite else "Save" }}</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    {% else %}
+        <p class="empty">No recipes found yet.</p>
+    {% endfor %}
+</div>

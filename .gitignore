@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+instance/*.sqlite
+static/uploads/recipes/*
+static/uploads/profiles/*
+!static/uploads/recipes/.gitkeep
+!static/uploads/profiles/.gitkeep

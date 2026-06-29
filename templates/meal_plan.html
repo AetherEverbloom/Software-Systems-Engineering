@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Meal Plan · Gather & Garnish{% endblock %}
+{% block content %}
+<section class="page-banner">
+    <p class="eyebrow">Weekly planner</p>
+    <h1>Plan the week without the fridge stare-down.</h1>
+    <div class="week-nav">
+        <a href="{{ url_for('meal_plan', start=prev_week) }}">Previous week</a>
+        <a href="{{ url_for('meal_plan', start=next_week) }}">Next week</a>
+    </div>
+</section>
+<section class="planner">
+    {% for day in days %}
+        <div class="day-column">
+            <h2>{{ day.strftime('%a') }} <span>{{ day.strftime('%b %d') }}</span></h2>
+            {% for slot in slots %}
+                {% set plan = plan_map.get((day.isoformat(), slot)) %}
+                <form class="slot" method="post">
+                    <input type="hidden" name="planned_date" value="{{ day.isoformat() }}">
+                    <input type="hidden" name="meal_slot" value="{{ slot }}">
+                    <label>{{ slot|capitalize }}
+                        <select name="recipe_id">
+                            <option value="">No recipe</option>
+                            {% for recipe in recipes %}
+                                <option value="{{ recipe.id }}" {% if plan and plan.recipe_id == recipe.id %}selected{% endif %}>{{ recipe.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <button type="submit">Save</button>
+                </form>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

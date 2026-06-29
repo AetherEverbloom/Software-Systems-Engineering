@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Gather & Garnish{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="Gather & Garnish home">
+            <span class="brand-mark" aria-hidden="true">
+                <span class="brand-leaf"></span>
+                <span class="brand-bowl"></span>
+            </span>
+            <span>Gather & Garnish</span>
+        </a>
+        <nav class="nav">
+            <a href="{{ url_for('recipes') }}">Recipes</a>
+            {% if g.user %}
+                <a href="{{ url_for('meal_plan') }}">Meal Plan</a>
+                <a href="{{ url_for('favorites') }}">Favorites</a>
+                <a href="{{ url_for('profile', username=g.user.username) }}">Profile</a>
+                <a class="button ghost" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a class="button" href="{{ url_for('signup') }}">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-wrap">
+                {% for message in messages %}
+                    <p class="flash">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <p>Built with Flask, SQLite, and a very serious affection for dinner.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ "Sign up" if mode == "signup" else "Login" }} · Gather & Garnish{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <form class="auth-card" method="post">
+        <p class="eyebrow">{{ "Join the cookbook" if mode == "signup" else "Welcome back" }}</p>
+        <h1>{{ "Create account" if mode == "signup" else "Login" }}</h1>
+        <label>Username <input name="username" required></label>
+        {% if mode == "signup" %}
+            <label>Email <input type="email" name="email" required></label>
+        {% endif %}
+        <label>Password <input type="password" name="password" required></label>
+        <button type="submit">{{ "Sign up" if mode == "signup" else "Login" }}</button>
+        {% if mode == "signup" %}
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+        {% else %}
+            <p>Need an account? <a href="{{ url_for('signup') }}">Sign up</a></p>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}
